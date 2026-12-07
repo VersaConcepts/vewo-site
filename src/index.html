@@ -263,6 +263,29 @@
    .rvb-stat b{color:var(--navy)}
    .rvb-stat span{display:block;font-size:.75rem;color:var(--muted-2);margin-top:6px}
 
+   /* Why now: AI agents band */
+   .agents-band{margin-top:72px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:40px}
+   .agents-head h2{max-width:760px;text-wrap:balance}
+   .agents-stats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:28px}
+   .agents-stat{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--ice);display:flex;flex-direction:column;gap:10px}
+   .agents-stat strong{font-family:Geist,sans-serif;font-size:2.4rem;line-height:1;color:var(--cobalt);letter-spacing:-.03em}
+   .agents-stat p{font-size:.98rem;color:var(--navy)}
+   .agents-stat p b{color:var(--cobalt)}
+   .agents-stat .src{font-size:.75rem;color:var(--muted-2);margin-top:auto}
+   .agents-stat .src a{color:inherit}
+   .agents-proof{background:var(--grad);border-color:transparent}
+   .agents-proof strong{color:#fff}
+   .agents-proof p{color:#fff}
+   .agents-proof .src{color:rgba(255,255,255,.78)}
+   .gap-bars{display:flex;gap:18px;align-items:flex-end;height:120px}
+   .gap-bar{position:relative;width:64px;height:100%;display:flex;align-items:flex-end;border-bottom:2px solid var(--line-2)}
+   .gap-bar i{display:block;width:100%;background:var(--cobalt);border-radius:8px 8px 0 0;min-height:4px}
+   .gap-bar b{position:absolute;left:0;right:0;text-align:center;bottom:calc(77.5% + 6px);font-family:Geist,sans-serif;font-size:1.05rem;color:var(--cobalt)}
+   .gap-low i{background:var(--navy)}
+   .gap-low b{bottom:calc(6.25% + 6px);color:var(--navy)}
+   .agents-foot{margin-top:22px;font-weight:600;color:var(--navy)}
+   @media(max-width:960px){.agents-stats{grid-template-columns:minmax(0,1fr)}.agents-band{padding:24px}}
+
    /* Proof */
    .proof-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:32px;align-items:stretch}
    .story{background:var(--grad);color:#fff;border-radius:var(--radius);padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
@@ -563,6 +586,37 @@
      <p class="fan-cap">One question a person types becomes many questions AI researches before it answers.</p>
     </div>
     <h2 class="fan-headline">Consistency is the hard part. That's the part we take over.</h2>
+    </div>
+   </div>
+
+   <!-- AI agents: why now (founder 2026-12-07; NP Digital + McKinsey + 4Knines Shopify Agentic) -->
+   <div class="container">
+    <div class="agents-band reveal" aria-labelledby="agentsBandTitle">
+     <div class="agents-head">
+      <span class="eyebrow">Why now</span>
+      <h2 id="agentsBandTitle">AI agents are already shopping. Very few brands are ready for them.</h2>
+     </div>
+     <div class="agents-stats">
+      <div class="agents-stat agents-gap">
+       <div class="gap-bars" aria-hidden="true">
+        <div class="gap-bar"><i style="height:77.5%"></i><b>6.2%</b></div>
+        <div class="gap-bar gap-low"><i style="height:6.25%"></i><b>0.5%</b></div>
+       </div>
+       <p><b>6.2%</b> of people already use AI agents. Only <b>0.5%</b> of businesses are set up to be found by them.</p>
+       <span class="src">NP Digital, November 2026, 2,529 survey respondents</span>
+      </div>
+      <div class="agents-stat">
+       <strong>Up to $5T</strong>
+       <p>in global consumer sales could run through AI agents by 2030.</p>
+       <span class="src">McKinsey, <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-agentic-commerce-opportunity-how-ai-agents-are-ushering-in-a-new-era-for-consumers-and-merchants" target="_blank" rel="noopener">The agentic commerce opportunity</a> ($3T to $5T range, goods only)</span>
+      </div>
+      <div class="agents-stat agents-proof">
+       <strong>$136.2K</strong>
+       <p>in sales from ChatGPT on our own Shopify store this year.</p>
+       <span class="src">Shopify Agentic report for 4Knines, January 1 to November 23, 2026</span>
+      </div>
+     </div>
+     <p class="agents-foot">The window is open now: get your brand into the answers before your competitors do.</p>
     </div>
    </div>
   </section>
