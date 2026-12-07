@@ -133,6 +133,27 @@
    note.textContent = "Sending your request…";
    note.className = "form-note";
 
+   // Start their Brand Radar Intake as a Lead in VEWO Hub (2026-10-05), which also emails hello@vewo.ai a lead alert
+   // (2026-12-07). Sent first and on its own, so it never depends on the email service below; a duplicate is refused by
+   // the Hub. Plain text body and no keepalive (2026-12-07): a JSON keepalive request needs a cross-site permission check
+   // that some browsers refuse, which silently dropped the Hub copy. Nothing is sent to the person until VEWO approves.
+   try {
+    fetch("https://app.vewo.ai/api/report-request", {
+     method: "POST",
+     headers: { "Content-Type": "text/plain;charset=UTF-8" },
+     body: JSON.stringify({
+      name: name,
+      email: email,
+      website: website,
+      platform: form.elements["platform"] ? form.elements["platform"].value : "",
+      revenue: form.elements["revenue"] ? form.elements["revenue"].value : "",
+      botcheck: form.elements["botcheck"] ? form.elements["botcheck"].checked : false
+     })
+    }).then(function (res) {
+     if (!res.ok && res.status !== 429 && window.console) { console.warn("VEWO intake not started (" + res.status + ")."); }
+    }).catch(function () { /* the email below still reaches us */ });
+   } catch (err) { /* older browsers: the email below still reaches us */ }
+
    fetch("https://api.web3forms.com/submit", {
     method: "POST",
     headers: { "Accept": "application/json" },
@@ -146,25 +167,6 @@
       note.className = "form-note ok";
       if (window.fbq) { fbq("track", "Lead"); }
       if (window.gtag) { gtag("event", "generate_lead", { form: "visibility_report" }); }
-      // Also start their Brand Radar Intake as a Lead in VEWO (2026-10-05). Nothing is sent to them until we approve it.
-      try {
-       fetch("https://app.vewo.ai/api/report-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        keepalive: true,
-        body: JSON.stringify({
-         name: name,
-         email: email,
-         website: website,
-         platform: form.elements["platform"] ? form.elements["platform"].value : "",
-         revenue: form.elements["revenue"] ? form.elements["revenue"].value : "",
-         botcheck: form.elements["botcheck"] ? form.elements["botcheck"].checked : false
-        })
-       }).then(function (res) {
-        // The email above already reached us; a refused request is only logged for us to see in the console.
-        if (!res.ok && window.console) { console.warn("VEWO intake not started (" + res.status + "); the request email still arrived."); }
-       }).catch(function () { /* the email above already reached us */ });
-      } catch (err) { /* older browsers: the email above already reached us */ }
       form.reset();
      } else {
       note.textContent = (data && data.message ? data.message + " " : "Something went wrong. ") + "Please try again, or email hello@vewo.ai directly.";
