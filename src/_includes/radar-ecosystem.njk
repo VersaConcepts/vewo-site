@@ -1,7 +1,9 @@
 {# The VEWO ecosystem map on the Radar page (founder, 2026-10-15: "add the VEWO ecosystem map to the Radar page ... highlighting
    what's coming soon ... Make it salesy"). Same layout as the Hub's map (app.vewo.ai Overview): the brain in the middle,
    the products around it, and on the outer ring what VEWO asks, watches, reads and posts. Radar is open for the waitlist;
-   everything else is coming soon. Drawn by the script below; no outside requests. #}
+   everything else is coming soon. Drawn by the script below; no outside requests.
+   Text sizes match the Hub map (founder, 2026-12-31: "Make the font bigger and easier to read"): nothing under 17 units,
+   no monospace, outer labels lean at most 45 degrees and wrap to two lines, canvas cropped to the labels. #}
 <section class="section" id="radar-ecosystem">
  <div class="container">
   <header class="sec-head eco__head reveal">
@@ -15,7 +17,7 @@
   </header>
 
   <div class="eco reveal">
-   <div class="eco__map"><div class="eco__picker" id="ecoPicker" role="group" aria-label="Tap a product to see what it does"></div><svg id="ecoMap" viewBox="-70 -70 1320 1320" role="img" aria-label="The VEWO ecosystem: the VEWO Brain in the middle, Radar and eleven products coming soon around it, and the sources VEWO reads and the places it publishes on the outer ring"></svg></div>
+   <div class="eco__map"><div class="eco__picker" id="ecoPicker" role="group" aria-label="Tap a product to see what it does"></div><svg id="ecoMap" viewBox="0 0 1130 1110" role="img" aria-label="The VEWO ecosystem: the VEWO Brain in the middle, Radar and eleven products coming soon around it, and the sources VEWO reads and the places it publishes on the outer ring"></svg></div>
    <aside class="eco__panel" id="ecoPanel" aria-live="polite"></aside>
   </div>
 
@@ -30,9 +32,9 @@
 
 <style>
   #radar-ecosystem { --eco-ai:#6E47D1; --eco-market:#0C8577; --eco-client:#B5762F; --eco-out:#C2185B; --eco-edge:rgba(3,24,61,0.09); --eco-hot:#1267F5; }
-  #radar-ecosystem .eco { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:20px; align-items:start; margin-top:8px; }
+  #radar-ecosystem .eco { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px; align-items:start; margin-top:8px; }
   #radar-ecosystem .eco__map { background:#fff; border:1px solid var(--line); border-radius:20px; overflow-x:auto; box-shadow:var(--shadow); }
-  #radar-ecosystem .eco__map svg { display:block; width:100%; height:auto; min-width:600px; }
+  #radar-ecosystem .eco__map svg { display:block; width:100%; height:auto; min-width:760px; }
   #radar-ecosystem .eco__panel { scroll-margin-top:96px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:22px; display:grid; gap:12px; position:sticky; top:90px; box-shadow:var(--shadow); }
   #radar-ecosystem .eco__panel h3 { font-size:1.35rem; line-height:1.2; margin:0; color:var(--text); }
   #radar-ecosystem .eco__panel p { margin:0; color:var(--muted); font-size:0.97rem; line-height:1.55; }
@@ -55,9 +57,11 @@
   #ecoMap .eco-node { cursor:pointer; }
   #ecoMap .eco-node:focus { outline:none; }
   #ecoMap .eco-node:focus-visible .eco-ring { stroke:var(--eco-hot); stroke-width:4; }
-  #ecoMap .eco-label { font-family:"Geist",system-ui,sans-serif; fill:var(--text); font-size:13px; font-weight:500; pointer-events:none; }
-  #ecoMap .eco-plabel { font-family:"Geist",system-ui,sans-serif; fill:var(--text); font-size:15px; font-weight:700; pointer-events:none; }
-  #ecoMap .eco-sub { font-family:"Geist Mono",ui-monospace,Menlo,monospace; fill:var(--muted-2); font-size:10.5px; letter-spacing:0.05em; pointer-events:none; }
+  #ecoMap .eco-label { font-family:"Geist",system-ui,sans-serif; fill:var(--text); font-size:20px; font-weight:500; pointer-events:none; }
+  #ecoMap .eco-plabel { font-family:"Geist",system-ui,sans-serif; fill:var(--text); font-size:21px; font-weight:700; pointer-events:none; }
+  /* A white edge behind words that sit over the lines, so the lines never run through them. */
+  #ecoMap .eco-plabel, #ecoMap .eco-sub { stroke:#fff; stroke-width:5; stroke-linejoin:round; paint-order:stroke; }
+  #ecoMap .eco-sub { font-family:"Geist",system-ui,sans-serif; fill:var(--muted); font-size:17px; pointer-events:none; }
   #ecoMap .eco-sub--open { fill:var(--v3); font-weight:700; }
   #ecoMap .eco-edge { fill:none; stroke:var(--eco-edge); stroke-width:1.2; transition:stroke 120ms, opacity 120ms; }
   #ecoMap .eco-spoke { stroke:var(--line-2); stroke-width:1.4; fill:none; }
@@ -65,8 +69,9 @@
   #ecoMap.dim .eco-node:not(.hot) { opacity:0.3; }
   #ecoMap .eco-edge.hot { stroke:var(--eco-hot); stroke-width:2.2; opacity:1; }
   #ecoMap .eco-spoke.hot { stroke:var(--eco-hot); stroke-width:2; opacity:1; }
-  #ecoMap .eco-arctext { font-family:"Geist Mono",ui-monospace,Menlo,monospace; font-size:12.5px; font-weight:700; letter-spacing:0.04em; pointer-events:none; }
-  #ecoMap .eco-hubtext { font-family:"Geist Mono",ui-monospace,Menlo,monospace; font-size:11px; letter-spacing:0.18em; fill:var(--v3); font-weight:600; }
+  #ecoMap .eco-arctext { font-family:"Geist",system-ui,sans-serif; font-size:19px; font-weight:600; pointer-events:none; }
+  #ecoMap .eco-hubtext { font-family:"Geist",system-ui,sans-serif; font-size:17px; letter-spacing:0.06em; fill:var(--v3); font-weight:600; }
+  @media (min-width:981px) { #radar-ecosystem .eco__map svg { min-width:0; } }
   @media (max-width:980px) { #radar-ecosystem .eco { grid-template-columns:1fr; } #radar-ecosystem .eco__panel { position:static; } }
   /* Phones: the whole map at once (tap a circle; the panel below explains it) rather than half a map to scroll. */
   #radar-ecosystem .eco__map { display:flex; flex-direction:column; }
@@ -96,14 +101,14 @@
   var svg = document.getElementById("ecoMap"), panel = document.getElementById("ecoPanel");
   if (!svg || !panel) return;
   var NS = "http://www.w3.org/2000/svg";
-  var CX = 590, CY = 590, R_PROD = 238, R_CONN = 405, R_BRAIN = 122, R_HUB = 178;
+  var CX = 565, CY = 555, R_PROD = 256, R_CONN = 432, R_BRAIN = 138, R_HUB = 188, R_NODE = 28, MAX_TILT = 45;
 
-  // Each colour is an action, written on its own band of the outer ring.
+  // Each colour is an action, written on its own band of the outer ring; ink is the same colour, darker, for the words.
   var GROUPS = {
-    ai: { name: "VEWO asks: AI assistants", arc: "ASKS AI ENGINES YOUR BUYERS' QUESTIONS", color: "var(--eco-ai)" },
-    market: { name: "VEWO watches: your market and competitors", arc: "WATCHES YOUR MARKET AND COMPETITORS", color: "var(--eco-market)" },
-    client: { name: "VEWO reads: your own results", arc: "READS YOUR OWN RESULTS", color: "var(--eco-client)" },
-    out: { name: "VEWO posts: only what you approve", arc: "POSTS WHAT YOU APPROVE", color: "var(--eco-out)" }
+    ai: { name: "VEWO asks: AI assistants", arc: "Asks AI engines your buyers' questions", color: "var(--eco-ai)", ink: "#4F2FA8" },
+    market: { name: "VEWO watches: your market and competitors", arc: "Watches your market and competitors", color: "var(--eco-market)", ink: "#0A5F55" },
+    client: { name: "VEWO reads: your own results", arc: "Reads your own results", color: "var(--eco-client)", ink: "#7A4A0C" },
+    out: { name: "VEWO posts: only what you approve", arc: "Posts what you approve", color: "var(--eco-out)", ink: "#9C1349" }
   };
 
   var SOURCES = [
@@ -171,6 +176,16 @@
 
   function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   function pt(r, deg) { var a = deg * Math.PI / 180; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; }
+  // A label on one line, or on the two most even lines when it is longer than max; a + or & starts the second line.
+  function labelLines(text, max) {
+    var words = text.split(" "), best = [text];
+    if (text.length <= max) return best;
+    for (var i = 1; i < words.length; i++) {
+      var pair = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+      if (!/[+&]$/.test(pair[0]) && Math.max(pair[0].length, pair[1].length) <= Math.max.apply(null, best.map(function (l) { return l.length; }))) best = pair;
+    }
+    return best;
+  }
   function arcPath(r, a0, a1, reverse) {
     var p0 = pt(r, reverse ? a1 : a0), p1 = pt(r, reverse ? a0 : a1);
     return "M " + p0[0] + " " + p0[1] + " A " + r + " " + r + " 0 " + (Math.abs(a1 - a0) > 180 ? 1 : 0) + " " + (reverse ? 0 : 1) + " " + p1[0] + " " + p1[1];
@@ -187,29 +202,29 @@
   var gBack = el("g", {}, svg), gEdges = el("g", {}, svg), gSpokes = el("g", {}, svg), gArcs = el("g", {}, svg), gNodes = el("g", {}, svg);
   el("circle", { cx: CX, cy: CY, r: R_CONN, fill: "none", stroke: "var(--line)", "stroke-width": 1, "stroke-dasharray": "2 6" }, gBack);
   el("circle", { cx: CX, cy: CY, r: R_PROD, fill: "none", stroke: "var(--line)", "stroke-width": 1 }, gBack);
-  el("circle", { cx: CX, cy: CY, r: R_HUB, fill: "none", stroke: "var(--v3)", "stroke-width": 16, opacity: 0.1 }, gBack);
-  var ht = el("text", { class: "eco-hubtext" }, gBack);
-  el("textPath", { href: "#ecoHubRing", startOffset: "0" }, ht).textContent = "VEWO HUB · EVERYTHING LANDS HERE FOR YOUR YES OR NO · VEWO HUB · YOU DECIDE WHAT GOES OUT · ";
+  el("circle", { cx: CX, cy: CY, r: R_HUB, fill: "none", stroke: "var(--v3)", "stroke-width": 28, opacity: 0.1 }, gBack);
+  var ht = el("text", { class: "eco-hubtext", "dominant-baseline": "central" }, gBack);
+  el("textPath", { href: "#ecoHubRing", startOffset: "0" }, ht).textContent = "VEWO Hub · Everything lands here for your yes or no · VEWO Hub · You decide what goes out · ";
 
   Object.keys(GROUPS).forEach(function (k) {
     var angs = SOURCES.filter(function (x) { return x.group === k; }).map(function (x) { return x.angle; });
     var lo = Math.min.apply(null, angs), hi = Math.max.apply(null, angs), pad = Math.max(4.5, (34 - (hi - lo)) / 2);
     var a0 = lo - pad, a1 = hi + pad, bottom = Math.sin(((a0 + a1) / 2) * Math.PI / 180) > 0.05;
-    el("path", { id: "ecoArc-" + k, d: arcPath(R_CONN - 36, a0, a1, bottom), fill: "none" }, defs);
-    el("path", { d: arcPath(R_CONN - 36, a0, a1, bottom), fill: "none", stroke: GROUPS[k].color, "stroke-width": 30, opacity: 0.14 }, gArcs);
-    var t = el("text", { class: "eco-arctext", fill: GROUPS[k].color, "dominant-baseline": "central" }, gArcs);
+    el("path", { id: "ecoArc-" + k, d: arcPath(R_CONN - 34, a0, a1, bottom), fill: "none" }, defs);
+    el("path", { d: arcPath(R_CONN - 34, a0, a1, bottom), fill: "none", stroke: GROUPS[k].color, "stroke-width": 34, opacity: 0.14 }, gArcs);
+    var t = el("text", { class: "eco-arctext", fill: GROUPS[k].ink, "dominant-baseline": "central" }, gArcs);
     el("textPath", { href: "#ecoArc-" + k, startOffset: "50%", "text-anchor": "middle" }, t).textContent = GROUPS[k].arc;
   });
 
   var edges = [], spokes = [], nodes = [];
   PRODUCTS.forEach(function (p) {
     p.src.forEach(function (sid) {
-      var s = srcById[sid], a = pt(R_PROD + 30, p.angle), b = pt(R_CONN - 12, s.angle);
+      var s = srcById[sid], a = pt(R_PROD + R_NODE, p.angle), b = pt(R_CONN - 12, s.angle);
       var d = s.angle - p.angle; while (d > 180) d -= 360; while (d < -180) d += 360;
       var m = pt((R_PROD + R_CONN) / 2 + 28, p.angle + d / 2);
       edges.push({ p: p.id, s: sid, node: el("path", { class: "eco-edge", d: "M" + a[0] + "," + a[1] + " Q" + m[0] + "," + m[1] + " " + b[0] + "," + b[1] }, gEdges) });
     });
-    var a2 = pt(R_BRAIN + 6, p.angle), b2 = pt(R_PROD - 32, p.angle);
+    var a2 = pt(R_BRAIN + 6, p.angle), b2 = pt(R_PROD - R_NODE - 2, p.angle);
     spokes.push({ p: p.id, node: el("line", { class: "eco-spoke", x1: a2[0], y1: a2[1], x2: b2[0], y2: b2[1] }, gSpokes) });
   });
 
@@ -220,11 +235,11 @@
   }
 
   var gb = el("g", { class: "eco-node" }, gNodes);
-  el("circle", { cx: CX, cy: CY, r: R_BRAIN + 18, fill: "rgba(18,103,245,0.12)" }, gb);
+  el("circle", { cx: CX, cy: CY, r: R_BRAIN + 14, fill: "rgba(18,103,245,0.12)" }, gb);
   el("circle", { class: "eco-ring", cx: CX, cy: CY, r: R_BRAIN, fill: "#03183D", stroke: "#03183D", "stroke-width": 2 }, gb);
-  el("text", { x: CX, y: CY - 58, "text-anchor": "middle", fill: "#fff", "font-family": "Geist, system-ui, sans-serif", "font-size": 24, "font-weight": 800 }, gb).textContent = "VEWO Brain";
+  el("text", { x: CX, y: CY - 82, "text-anchor": "middle", fill: "#fff", "font-family": "Geist, system-ui, sans-serif", "font-size": 27, "font-weight": 800 }, gb).textContent = "VEWO Brain";
   ["Brand profile", "Ideal customers", "Competitors", "Reports + results", "Messaging map", "Brand voice", "Customer reviews", "Your choices"].forEach(function (t, i) {
-    el("text", { x: CX, y: CY - 30 + i * 15.5, "text-anchor": "middle", fill: "#fff", "font-family": "Geist Mono, ui-monospace, monospace", "font-size": 11.5, opacity: 0.88 }, gb).textContent = t;
+    el("text", { x: CX, y: CY - 52 + i * 22, "text-anchor": "middle", fill: "#fff", "font-family": "Geist, system-ui, sans-serif", "font-size": 17.5 }, gb).textContent = t;
   });
   focusable(gb, "VEWO Brain", function () { select({ kind: "brain" }); });
   nodes.push({ kind: "brain", id: "brain", node: gb });
@@ -232,12 +247,12 @@
   PRODUCTS.forEach(function (p) {
     var c = pt(R_PROD, p.angle), g = el("g", { class: "eco-node" }, gNodes);
     var on = p.open || p.live;
-    if (on) el("circle", { cx: c[0], cy: c[1], r: 40, fill: "rgba(18,103,245,0.14)" }, g);
-    el("circle", { class: "eco-ring", cx: c[0], cy: c[1], r: 30, fill: "#fff", stroke: "#1267F5", "stroke-width": on ? 3.5 : 2.5, "stroke-dasharray": on ? null : "5 4" }, g);
+    if (on) el("circle", { cx: c[0], cy: c[1], r: R_NODE + 8, fill: "rgba(18,103,245,0.14)" }, g);
+    el("circle", { class: "eco-ring", cx: c[0], cy: c[1], r: R_NODE, fill: "#fff", stroke: "#1267F5", "stroke-width": on ? 3.5 : 2.5, "stroke-dasharray": on ? null : "5 4" }, g);
     el("circle", { cx: c[0], cy: c[1], r: 11, fill: on ? "#0750D7" : "#9DB8EA" }, g);
-    var below = Math.sin(p.angle * Math.PI / 180) > -0.3, ly = below ? c[1] + 48 : c[1] - 52;
-    el("text", { class: "eco-plabel", x: c[0], y: ly, "text-anchor": "middle" }, g).textContent = p.name;
-    el("text", { class: "eco-sub" + (on ? " eco-sub--open" : ""), x: c[0], y: ly + 15, "text-anchor": "middle" }, g).textContent = (p.open ? "WAITLIST OPEN" : p.live ? p.live.label : "COMING SOON").toUpperCase();
+    var below = Math.sin(p.angle * Math.PI / 180) > -0.3, name = labelLines(p.name, 14), ly = below ? c[1] + R_NODE + 26 : c[1] - R_NODE - 37 - (name.length - 1) * 22;
+    name.forEach(function (line, i) { el("text", { class: "eco-plabel", x: c[0], y: ly + i * 22, "text-anchor": "middle" }, g).textContent = line; });
+    el("text", { class: "eco-sub" + (on ? " eco-sub--open" : ""), x: c[0], y: ly + (name.length - 1) * 22 + 20, "text-anchor": "middle" }, g).textContent = p.open ? "Waitlist open" : p.live ? p.live.label : "Coming soon";
     focusable(g, p.name + (p.open ? ", waitlist open" : p.live ? ", " + p.live.label : ", coming soon"), function () { select({ kind: "product", id: p.id }); });
     nodes.push({ kind: "product", id: p.id, node: g });
   });
@@ -245,8 +260,12 @@
   SOURCES.forEach(function (s) {
     var c = pt(R_CONN, s.angle), g = el("g", { class: "eco-node" }, gNodes);
     el("circle", { class: "eco-ring", cx: c[0], cy: c[1], r: 10, fill: GROUPS[s.group].color, stroke: "#fff", "stroke-width": 2 }, g);
-    var left = Math.cos(s.angle * Math.PI / 180) < 0, lp = pt(R_CONN + 18, s.angle), rot = left ? s.angle + 180 : s.angle;
-    el("text", { class: "eco-label", x: lp[0], y: lp[1], "text-anchor": left ? "end" : "start", "dominant-baseline": "middle", transform: "rotate(" + rot + " " + lp[0] + " " + lp[1] + ")" }, g).textContent = s.name;
+    // The label leans along its spoke, never steeper than MAX_TILT, so no word stands on end.
+    var left = Math.cos(s.angle * Math.PI / 180) < 0, lean = left ? s.angle + 180 : s.angle; if (lean > 180) lean -= 360;
+    var rot = Math.max(-MAX_TILT, Math.min(MAX_TILT, lean)), ra = rot * Math.PI / 180, gap = left ? -19 : 19;
+    var lx = c[0] + gap * Math.cos(ra), ly = c[1] + gap * Math.sin(ra), lines = labelLines(s.name, 14);
+    var lt = el("text", { class: "eco-label", "text-anchor": left ? "end" : "start", "dominant-baseline": "middle", transform: "rotate(" + rot + " " + lx + " " + ly + ")" }, g);
+    lines.forEach(function (line, i) { el("tspan", { x: lx, y: ly + (i - (lines.length - 1) / 2) * 22 }, lt).textContent = line; });
     focusable(g, s.name, function () { select({ kind: "source", id: s.id }); });
     nodes.push({ kind: "source", id: s.id, node: g });
   });
